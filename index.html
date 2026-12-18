@@ -12869,5 +12869,47 @@ body.dark .ia-lb-row { background: #0f172a; border-color: #334155; }
   })();
   </script>
 
+
+  <!-- Mandatory Login Gate Before Starting Any Practice Test (Leaderboard + Progress Sync) -->
+  <script type="text/javascript">
+  (function(){
+    function isLoggedIn(){
+      try {
+        var s = JSON.parse(localStorage.getItem('ia_stu_auth_v1') || 'null');
+        return !!(s && s.uid && s.idToken);
+      } catch(e){ return false; }
+    }
+    function requireLoginPrompt(){
+      var btn = document.getElementById('iaStuOpenBtn');
+      if (btn) btn.click();
+      setTimeout(function(){
+        var m = document.getElementById('iaStuMsg');
+        if (m) {
+          m.style.display = 'block';
+          m.textContent = '⚠️ टेस्ट देने और लीडरबोर्ड में रैंक पाने के लिए पहले लॉगिन करें या "+ नया अकाउंट बनाएँ"।';
+        }
+      }, 60);
+    }
+
+    /* Gate built-in IA_QUIZZES */
+    var _origQ = window.iaOpenQuiz;
+    if (typeof _origQ === 'function') {
+      window.iaOpenQuiz = function(id){
+        if (!isLoggedIn()) { requireLoginPrompt(); return; }
+        _origQ(id);
+      };
+    }
+
+    /* Gate custom live quizzes */
+    var _origCQ = window.IA_OPEN_CUSTOM_QUIZ;
+    if (typeof _origCQ === 'function') {
+      window.IA_OPEN_CUSTOM_QUIZ = function(id){
+        if (!isLoggedIn()) { requireLoginPrompt(); return; }
+        _origCQ(id);
+      };
+    }
+  })();
+  </script>
+
 </body>
 </html>
