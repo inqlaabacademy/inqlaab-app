@@ -5031,6 +5031,85 @@ body.dark #ia-dyn-reader { background: #141920; color: #f1f5f9; }
 }
 
   </style>
+  <style type='text/css'>
+
+/* === 100% Bulletproof Header & Marquee Separation (Zero Overlap Ever) === */
+#Menu-light,
+#Menu-light .pro-light-wrap,
+#Menu-light .pro-light,
+#Menu-light .container,
+#Menu-light .SuperLogo-wrap,
+#Menu-light .row-1 {
+  position: relative !important;
+  float: none !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+#Menu-light .pro-light {
+  background: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+}
+body.dark #Menu-light .pro-light {
+  background: #1e242c !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4) !important;
+}
+#Menu-light .header-section {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 8px 10px !important;
+  min-height: 54px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#Menu-light .SuperLogo {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  float: none !important;
+  overflow: hidden !important;
+}
+#Menu-light .header-left {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+}
+#Menu-light .header-right {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+#Header1 .ia-logo-img {
+  height: 36px !important;
+  max-height: 36px !important;
+  max-width: 100% !important;
+  width: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 !important;
+}
+#HTML2 {
+  position: relative !important;
+  float: none !important;
+  clear: both !important;
+  display: block !important;
+  width: calc(100% - 16px) !important;
+  margin: 10px auto 6px !important;
+  z-index: 1 !important;
+}
+
+  </style>
 </head>
 <body class="index" id="mainContent">
 
