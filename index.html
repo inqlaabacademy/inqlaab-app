@@ -5249,6 +5249,67 @@ body.dark #Menu-light .pro-light {
   border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
 }
 .ia-vis-toggle.is-hidden { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+#ia-lb-modal {
+  position: fixed; inset: 0; z-index: 100040;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(15,23,42,0.65); padding: 14px;
+}
+#ia-lb-modal.open { display: flex; }
+.ia-lb-card {
+  width: 100%; max-width: 440px; max-height: 82vh; overflow-y: auto;
+  background: #fff; color: #0f172a; border-radius: 18px; padding: 16px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.32);
+}
+body.dark .ia-lb-card { background: #1e293b; color: #f1f5f9; }
+.ia-lb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ia-lb-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: #e65b00; }
+.ia-lb-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px; border-radius: 12px; margin-bottom: 7px;
+  background: #f8fafc; border: 1px solid #e2e8f0; font-size: 13px;
+}
+body.dark .ia-lb-row { background: #0f172a; border-color: #334155; }
+.ia-lb-row.rank1 { background: #fef9c3; border-color: #facc15; color: #713f12; }
+.ia-lb-row.rank2 { background: #f1f5f9; border-color: #94a3b8; color: #0f172a; }
+.ia-lb-row.rank3 { background: #ffedd5; border-color: #fb923c; color: #7c2d12; }
+.ia-lb-row.is-me { outline: 2px solid #2563eb; }
+.ia-lb-rank { font-size: 18px; font-weight: 900; min-width: 30px; text-align: center; }
+.ia-lb-name { flex: 1; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ia-lb-score { font-weight: 900; color: #16a34a; white-space: nowrap; }
+.ia-lb-btn {
+  display: block; width: 100%; margin-top: 8px; padding: 9px 12px;
+  border: 1px solid #f59e0b; border-radius: 10px;
+  background: #fffbeb; color: #92400e; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+
+.ia-podium {
+  display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 8px;
+  align-items: end; margin: 6px 0 14px; text-align: center;
+}
+.ia-pod-item {
+  border-radius: 14px; padding: 10px 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0;
+}
+.ia-pod-item.p1 { background: linear-gradient(180deg,#fef9c3,#fde68a); border-color: #eab308; padding: 14px 6px; }
+.ia-pod-item.p2 { background: linear-gradient(180deg,#f1f5f9,#e2e8f0); border-color: #94a3b8; }
+.ia-pod-item.p3 { background: linear-gradient(180deg,#ffedd5,#fed7aa); border-color: #fb923c; }
+.ia-pod-av {
+  width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 21px; font-weight: 900; color: #fff;
+  overflow: hidden; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+}
+.ia-pod-item.p1 .ia-pod-av { width: 64px; height: 64px; font-size: 25px; border-color: #f59e0b; }
+.ia-pod-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ia-pod-name { font-size: 12px; font-weight: 800; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ia-pod-score { font-size: 11.5px; font-weight: 900; color: #166534; margin-top: 2px; }
+.ia-row-av {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #fff; overflow: hidden;
+}
+.ia-row-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 </style>
 </head>
 <body class="index" id="mainContent">
@@ -11568,7 +11629,7 @@ body.dark #Menu-light .pro-light {
     try { _att = (JSON.parse(localStorage.getItem('ia_quiz_progress_v1') || '{}') || {})[id] || null; } catch(e){}
     document.getElementById('iaq-sm-title').textContent = (qz.title || 'मॉक टेस्ट') + (_att ? ' — ✅ Attempted' : ' — टेस्ट शुरू करें');
     var _smGo = document.getElementById('iaq-sm-go') || m.querySelector('.iaq-sm-go, button.primary, button[data-go]');
-    if (_smGo) _smGo.textContent = _att ? '🔄 दोबारा टेस्ट दें' : '▶ टेस्ट शुरू करें';
+    if (_smGo) _smGo.textContent = _att ? '🔄 दोबारा प्रयास करें' : '▶ टेस्ट शुरू करें';
     var _attBox = document.getElementById('iaq-sm-att-box');
     if (!_attBox) {
       _attBox = document.createElement('div');
@@ -12003,7 +12064,7 @@ body.dark #Menu-light .pro-light {
                 tag.insertAdjacentElement('afterend', b);
               }
               var btn = c.querySelector('.ia-live-quiz-btn');
-              if (btn) btn.textContent = '🔄 दोबारा टेस्ट दें';
+              if (btn) btn.textContent = '🔄 दोबारा प्रयास करें';
             }
           });
         } catch(e){}
@@ -12611,6 +12672,177 @@ body.dark #Menu-light .pro-light {
       }
       dist = 0;
     }, { passive: true });
+  })();
+  </script>
+
+
+  <!-- Per-Test Live Leaderboard Modal -->
+  <div id="ia-lb-modal" role="dialog" aria-label="Leaderboard">
+    <div class="ia-lb-card">
+      <div class="ia-lb-head">
+        <h3 id="iaLbTitle">🏆 लीडरबोर्ड</h3>
+        <button type="button" id="iaLbClose" style="border:0;background:#e2e8f0;color:#0f172a;border-radius:999px;width:28px;height:28px;font-weight:800;cursor:pointer;">✕</button>
+      </div>
+      <div id="iaLbBody" style="font-size:13px;">लोड हो रहा है...</div>
+    </div>
+  </div>
+  <script type="text/javascript">
+  (function(){
+    var FB_DB_URL = "https://inqlaab-academy-default-rtdb.asia-southeast1.firebasedatabase.app";
+    var STU_KEY = 'ia_stu_auth_v1';
+
+    function esc(s){
+      return String(s || '').replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+    function getStu(){
+      try { return JSON.parse(localStorage.getItem(STU_KEY) || 'null'); } catch(e){ return null; }
+    }
+    function cleanKey(k){
+      return String(k || 'quiz').replace(/[.#$\[\]\/]/g, '_');
+    }
+
+    var lbModal = document.getElementById('ia-lb-modal');
+    var lbTitle = document.getElementById('iaLbTitle');
+    var lbBody = document.getElementById('iaLbBody');
+    var lbClose = document.getElementById('iaLbClose');
+    if (lbClose) lbClose.addEventListener('click', function(){ lbModal.classList.remove('open'); });
+    if (lbModal) lbModal.addEventListener('click', function(e){ if (e.target === lbModal) lbModal.classList.remove('open'); });
+
+    window.IA_OPEN_LEADERBOARD = function(quizId, title){
+      if (!lbModal || !lbBody) return;
+      lbTitle.textContent = '🏆 ' + (title || 'लीडरबोर्ड');
+      lbBody.innerHTML = '<div style="text-align:center;padding:18px;font-weight:700;">⏳ रैंकिंग लोड हो रही है...</div>';
+      lbModal.classList.add('open');
+
+      var me = getStu();
+      var qk = cleanKey(quizId);
+      fetch(FB_DB_URL + '/leaderboards/' + encodeURIComponent(qk) + '.json?t=' + Date.now())
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if (!data || typeof data !== 'object') {
+            lbBody.innerHTML = '<div style="text-align:center;padding:16px;color:#475569;">अभी इस सेट में किसी ने स्कोर सबमिट नहीं किया है।<br><br><strong>पहले टॉपर बनें!</strong></div>';
+            return;
+          }
+          var rows = Object.keys(data).map(function(uid){
+            var d = data[uid] || {};
+            return {
+              uid: uid,
+              name: d.name || 'Student',
+              right: parseInt(d.right, 10) || 0,
+              total: parseInt(d.total, 10) || 0,
+              pct: parseInt(d.pct, 10) || 0,
+              photo: d.photo || '',
+              ts: parseInt(d.ts, 10) || 0
+            };
+          });
+          rows.sort(function(a, b){
+            if (b.right !== a.right) return b.right - a.right;
+            if (b.pct !== a.pct) return b.pct - a.pct;
+            return a.ts - b.ts;
+          });
+          var COLORS = ['#e65b00','#2563eb','#16a34a','#9333ea','#dc2626','#0d9488'];
+          function makeAv(r, cls){
+            var col = COLORS[(r.name.charCodeAt(0) || 0) % COLORS.length];
+            var ini = esc((r.name || 'S').trim().charAt(0).toUpperCase());
+            if (r.photo && /^https?:\/\//i.test(r.photo)) {
+              return '<div class="' + cls + '" style="background:' + col + ';"><img src="' + esc(r.photo) + '" alt="' + ini + '" onerror="this.remove();"/></div>';
+            }
+            return '<div class="' + cls + '" style="background:' + col + ';">' + ini + '</div>';
+          }
+          var podiumHtml = '';
+          if (rows.length >= 1) {
+            var order = [rows[1], rows[0], rows[2]];
+            var ranks = [2, 1, 3];
+            var medals = ['🥈 #2', '🥇 #1', '🥉 #3'];
+            podiumHtml = '<div class="ia-podium">' + order.map(function(r, i){
+              if (!r) return '<div></div>';
+              return '<div class="ia-pod-item p' + ranks[i] + '">' +
+                '<div style="font-size:12px;font-weight:900;margin-bottom:4px;">' + medals[i] + '</div>' +
+                makeAv(r, 'ia-pod-av') +
+                '<div class="ia-pod-name">' + esc(r.name) + '</div>' +
+                '<div class="ia-pod-score">' + r.right + '/' + r.total + ' (' + r.pct + '%)</div>' +
+              '</div>';
+            }).join('') + '</div>';
+          }
+          var top = rows.slice(0, 50);
+          var html = podiumHtml + top.slice(3).map(function(r, idx){
+            idx = idx + 3;
+            var rank = idx + 1;
+            var medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : ('#' + rank);
+            var cls = 'ia-lb-row' + (rank === 1 ? ' rank1' : rank === 2 ? ' rank2' : rank === 3 ? ' rank3' : '') + (me && me.uid === r.uid ? ' is-me' : '');
+            var label = esc(r.name) + (me && me.uid === r.uid ? ' (आप)' : '');
+            return '<div class="' + cls + '">' +
+              '<div class="ia-lb-rank">' + medal + '</div>' + makeAv(r, 'ia-row-av') +
+              '<div class="ia-lb-name">' + label + '</div>' +
+              '<div class="ia-lb-score">' + r.right + '/' + r.total + ' <small style="color:#64748b;">(' + r.pct + '%)</small></div>' +
+            '</div>';
+          }).join('');
+          if (!me) {
+            html = '<div style="margin-bottom:9px;padding:7px 9px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;font-size:12px;color:#1e40af;">अपना नाम रैंकिंग में लाने के लिए ऊपर <strong>👤 लॉगिन</strong> से जुड़ें।</div>' + html;
+          }
+          lbBody.innerHTML = html;
+        })
+        .catch(function(){
+          lbBody.innerHTML = '<div style="text-align:center;padding:16px;color:#dc2626;">लीडरबोर्ड लोड नहीं हो सका — इंटरनेट चेक करें या थोड़ा इंतज़ार करें।</div>';
+        });
+    };
+
+    /* Save logged-in student's score to per-test Firebase leaderboard (keeps best score) */
+    window.IA_SAVE_LEADERBOARD = function(quizId, right, total){
+      try {
+        var me = getStu();
+        if (!me || !me.uid || !me.idToken) return;
+        var qk = cleanKey(quizId);
+        var pct = total > 0 ? Math.round((right / total) * 100) : 0;
+        var name = (me.name || (me.email ? me.email.split('@')[0] : 'Student')).slice(0, 24);
+        var url = FB_DB_URL + '/leaderboards/' + encodeURIComponent(qk) + '/' + encodeURIComponent(me.uid) + '.json?auth=' + encodeURIComponent(me.idToken);
+        fetch(url).then(function(r){ return r.json(); }).then(function(prev){
+          if (prev && typeof prev.right === 'number' && prev.right > right) return;
+          fetch(url, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name, photo: me.photo || '', right: right, total: total, pct: pct, ts: Date.now() })
+          }).catch(function(){});
+        }).catch(function(){});
+      } catch(e){}
+    };
+
+    /* Hook existing IA_RECORD_QUIZ_ATTEMPT so EVERY submitted test pushes to leaderboard automatically */
+    var _origRec = window.IA_RECORD_QUIZ_ATTEMPT;
+    if (typeof _origRec === 'function') {
+      window.IA_RECORD_QUIZ_ATTEMPT = function(qid, right, total){
+        _origRec(qid, right, total);
+        window.IA_SAVE_LEADERBOARD(qid, right, total);
+      };
+    }
+
+    /* Inject "🏆 लीडरबोर्ड देखें" button right inside the quiz start modal */
+    var _origOpen = window.iaOpenQuiz;
+    if (typeof _origOpen === 'function') {
+      window.iaOpenQuiz = function(id){
+        _origOpen(id);
+        setTimeout(function(){
+          var att = document.getElementById('iaq-sm-att-box');
+          var anchor = att || document.getElementById('iaq-sm-sub');
+          if (!anchor || !anchor.parentNode) return;
+          var btn = document.getElementById('iaq-sm-lb-btn');
+          if (!btn) {
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'iaq-sm-lb-btn';
+            btn.className = 'ia-lb-btn';
+            btn.textContent = '🏆 इस सेट का लीडरबोर्ड देखें (Rank 1, 2, 3...)';
+            anchor.parentNode.insertBefore(btn, anchor.nextSibling);
+          }
+          btn.onclick = function(){
+            var t = (document.getElementById('iaq-sm-title') || {}).textContent || 'लीडरबोर्ड';
+            window.IA_OPEN_LEADERBOARD(id, t.replace(/—.*$/, '').trim());
+          };
+        }, 40);
+      };
+    }
   })();
   </script>
 
