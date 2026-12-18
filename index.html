@@ -5110,6 +5110,146 @@ body.dark #Menu-light .pro-light {
 }
 
   </style>
+<style>
+/* === Inqlaab Pro CMS: Animations, Running Banner & In-App HTML Viewer === */
+@keyframes iaAnimBounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+@keyframes iaAnimBlink { 0%,100%{opacity:1;} 50%{opacity:0.55;} }
+@keyframes iaAnimFloat { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-4px) scale(1.015);} }
+@keyframes iaAnimShake { 0%,100%{transform:rotate(0deg);} 20%{transform:rotate(-2deg);} 40%{transform:rotate(2deg);} 60%{transform:rotate(-1.2deg);} 80%{transform:rotate(1.2deg);} }
+@keyframes iaAnimGlow { 0%,100%{box-shadow:0 4px 14px rgba(230,91,0,0.22);} 50%{box-shadow:0 0 22px rgba(230,91,0,0.68), 0 0 8px rgba(255,152,0,0.55);} }
+@keyframes iaAnimSwing { 0%,100%{transform:rotate(0deg);} 25%{transform:rotate(3deg);} 75%{transform:rotate(-3deg);} }
+@keyframes iaAnimZoom { 0%,100%{transform:scale(1);} 50%{transform:scale(1.035);} }
+
+.ia-anim-bounce { animation: iaAnimBounce 1.15s ease-in-out infinite !important; }
+.ia-anim-blink { animation: iaAnimBlink 1.3s ease-in-out infinite !important; }
+.ia-anim-float { animation: iaAnimFloat 2.6s ease-in-out infinite !important; }
+.ia-anim-shake { animation: iaAnimShake 2.2s ease-in-out infinite !important; }
+.ia-anim-glow { animation: iaAnimGlow 1.9s ease-in-out infinite !important; }
+.ia-anim-swing { transform-origin: top center; animation: iaAnimSwing 2.4s ease-in-out infinite !important; }
+.ia-anim-zoom { animation: iaAnimZoom 2.1s ease-in-out infinite !important; }
+
+#ia-running-ribbon {
+  display: none;
+  margin: 6px auto 8px;
+  max-width: 98%;
+  padding: 9px 14px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 13.5px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  line-height: 1.3;
+}
+#ia-running-ribbon.open { display: flex; }
+
+#ia-html-viewer {
+  position: fixed; inset: 0; z-index: 100005;
+  display: none; flex-direction: column;
+  background: #ffffff;
+}
+#ia-html-viewer.open { display: flex; }
+.ia-hv-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  background: #e65b00; color: #fff;
+  font-weight: 800; font-size: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  flex-shrink: 0;
+}
+.ia-hv-back {
+  border: none; background: rgba(255,255,255,0.2); color: #fff;
+  border-radius: 10px; padding: 6px 12px; font-weight: 800; font-size: 14px;
+  cursor: pointer; flex-shrink: 0;
+}
+.ia-hv-title {
+  flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ia-hv-frame {
+  flex: 1; width: 100%; border: 0; background: #fff;
+}
+.ia10-live-badge {
+  display: inline-block; margin-top: 6px; padding: 3px 9px;
+  border-radius: 999px; font-size: 11px; font-weight: 800;
+  background: #16a34a; color: #fff;
+}
+.ia10-custom-thumb {
+  width: 64px; height: 64px; object-fit: cover; border-radius: 12px;
+  margin-bottom: 6px; border: 2px solid rgba(255,255,255,0.5);
+}
+
+/* Pro Admin Sheet Polish */
+.ia-pro-tabs {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0; -webkit-overflow-scrolling: touch;
+}
+.ia-pro-tab {
+  flex: 0 0 auto; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b;
+  padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.ia-pro-tab.active { background: #e65b00; color: #fff; border-color: #e65b00; }
+.ia-pro-box {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+  padding: 11px; margin-bottom: 10px;
+}
+.ia-pro-box h4 { margin: 0 0 8px; font-size: 13.5px; color: #0f172a; }
+.ia-pro-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.ia-pro-lbl { display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin: 6px 0 3px; }
+.ia-pro-inp, .ia-pro-sel, .ia-pro-ta {
+  width: 100%; box-sizing: border-box; padding: 8px 10px;
+  border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13px; background: #fff; color: #0f172a;
+}
+.ia-pro-ta { min-height: 92px; font-family: inherit; resize: vertical; }
+.ia-pro-btn {
+  width: 100%; border: none; border-radius: 10px; padding: 10px 12px;
+  font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 6px;
+}
+.ia-pro-btn-pri { background: #e65b00; color: #fff; }
+.ia-pro-btn-grn { background: #16a34a; color: #fff; }
+.ia-pro-btn-blu { background: #2563eb; color: #fff; }
+.ia-pro-btn-sub { background: #e2e8f0; color: #0f172a; }
+.ia-pro-btn-red { background: #dc2626; color: #fff; width: auto; padding: 4px 10px; font-size: 11.5px; margin-top: 0; }
+.ia-pro-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 9px; margin-top: 6px;
+  font-size: 12.5px;
+}
+.ia-pro-note { font-size: 11.5px; color: #475569; line-height: 1.45; margin-top: 5px; }
+#ia-admin-bar {
+  overflow-x: auto; -webkit-overflow-scrolling: touch; justify-content: flex-start !important;
+  gap: 5px !important; padding: 7px 8px !important;
+}
+#ia-admin-bar button {
+  flex: 0 0 auto !important; white-space: nowrap !important; font-size: 11.5px !important; padding: 7px 9px !important;
+}
+
+#ia-admin-modal input[type="checkbox"] {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  appearance: checkbox !important;
+  -webkit-appearance: checkbox !important;
+  accent-color: #e65b00 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+}
+.ia-vis-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px; border-radius: 9px; cursor: pointer;
+  font-size: 12px; font-weight: 800;
+  border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
+}
+.ia-vis-toggle.is-hidden { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+</style>
 </head>
 <body class="index" id="mainContent">
 
@@ -9827,6 +9967,38 @@ body.dark #Menu-light .pro-light {
 
   var currentTree = TREE;
   var currentHash = '#class10';
+  window.IA_GET_TREES_REGISTRY = function(){
+    return {
+      class10: (typeof TREE !== 'undefined' && TREE.items) ? TREE.items : [],
+      class12: (typeof CLASS12_TREE !== 'undefined' && CLASS12_TREE.items) ? CLASS12_TREE.items : [],
+      ctet: (typeof IA_EXTRA_TREES !== 'undefined' && IA_EXTRA_TREES.ctet) ? IA_EXTRA_TREES.ctet : [],
+      ssc: (typeof IA_EXTRA_TREES !== 'undefined' && IA_EXTRA_TREES.ssc) ? IA_EXTRA_TREES.ssc : [],
+      rrb: (typeof IA_EXTRA_TREES !== 'undefined' && IA_EXTRA_TREES.rrb) ? IA_EXTRA_TREES.rrb : [],
+      upsc: (typeof IA_EXTRA_TREES !== 'undefined' && IA_EXTRA_TREES.upsc) ? IA_EXTRA_TREES.upsc : []
+    };
+  };
+  window.IA_TREES_REGISTRY = window.IA_GET_TREES_REGISTRY();
+  function iaMergeLiveItems(nodeId, baseItems){
+    var arr = Array.isArray(baseItems) ? baseItems.slice() : [];
+    var s = window.IA_LIVE || {};
+    var extra = (s.folderItems && nodeId && Array.isArray(s.folderItems[nodeId])) ? s.folderItems[nodeId] : [];
+    return extra.concat(arr);
+  }
+  window.IA_SYNC_LIVE_TREE_ITEMS = function(){ if (overlay && overlay.classList.contains('open')) try { render(); } catch(e){} };
+  window.IA_OPEN_CUSTOM_ROOT = function(cfId, cfTitle){
+    currentMode = cfId;
+    currentTree = { items: [] };
+    currentHash = '#' + cfId;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    stack = [{ type:'root', nodeId: cfId, label: cfTitle || 'फ़ोल्डर' }];
+    query = '';
+    if (searchEl) searchEl.value = '';
+    if (typeof updateHeaderTitle === 'function') updateHeaderTitle();
+    try { history.pushState({ ia10Depth: 1 }, '', window.location.pathname + window.location.search + currentHash); } catch(e){}
+    if (typeof syncTopBackLabel === 'function') syncTopBackLabel();
+    render();
+  };
 
   var IA_EXTRA_TREES = {"ctet": [{"id": "ctet-cdp", "icon": "🧠", "title": "बाल विकास एवं शिक्षाशास्त्र (CDP)", "sub": "Paper 1 & 2 • 30 अंक", "children": [{"type": "note", "title": "CDP मुख्य विषय", "badge": "सिलेबस / जल्द अपडेट", "body": "सीटेट में बाल विकास और शिक्षण विधियों से सबसे ज़्यादा प्रश्न पूछे जाते हैं।", "bullets": ["बाल विकास के सिद्धांत (पियाजे, वाइगोत्स्की, कोहलबर्ग)", "समावेशी शिक्षा एवं विशेष आवश्यकता वाले बच्चे", "अधिगम (Learning) और अभिप्रेरणा", "शिक्षण विधियाँ एवं मूल्यांकन (CCE)"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ctet-hindi", "icon": "📘", "title": "हिंदी भाषा एवं शिक्षणशास्त्र", "sub": "भाषा-1 / भाषा-2 • 30 अंक", "children": [{"type": "note", "title": "हिंदी मुख्य विषय", "badge": "सिलेबस / जल्द अपडेट", "body": "अपठित गद्यांश, पद्यांश और हिंदी शिक्षणशास्त्र।", "bullets": ["अपठित गद्यांश व पद्यांश अभ्यास", "भाषा अर्जन एवं अधिगम", "सुनना, बोलना, पढ़ना, लिखना कौशल", "व्याकरण की मूल अवधारणाएँ"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ctet-eng", "icon": "📙", "title": "English Language & Pedagogy", "sub": "Language 1 / 2 • 30 Marks", "children": [{"type": "note", "title": "English Topics", "badge": "सिलेबस / जल्द अपडेट", "body": "Unseen Passage, Grammar basics, and Teaching Pedagogy.", "bullets": ["Unseen Prose & Poetry Comprehension", "Learning & Acquisition Principles", "Listening, Speaking, Reading & Writing Skills", "Remedial Teaching & Evaluation"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ctet-math", "icon": "➗", "title": "गणित एवं शिक्षणशास्त्र (Maths)", "sub": "Paper 1 & 2 • 30 अंक", "children": [{"type": "note", "title": "गणित मुख्य विषय", "badge": "सिलेबस / जल्द अपडेट", "body": "संख्या पद्धति, ज्यामिति, मापन और गणित शिक्षणशास्त्र।", "bullets": ["संख्या पद्धति, भिन्न, LCM/HCF, प्रतिशत", "ज्यामिति, क्षेत्रफल व परिमाप", "आँकड़ा प्रबंधन व पैटर्न", "गणित शिक्षण की चुनौतियाँ व मूल्यांकन"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ctet-evs", "icon": "🌿", "title": "पर्यावरण अध्ययन (EVS)", "sub": "Paper 1 • 30 अंक", "children": [{"type": "note", "title": "EVS मुख्य थीम", "badge": "सिलेबस / जल्द अपडेट", "body": "NCERT कक्षा 3–5 आधारित 6 मुख्य थीम।", "bullets": ["परिवार और मित्र, भोजन, आश्रय", "जल, यात्रा, हम चीज़ें कैसे बनाते हैं", "EVS शिक्षणशास्त्र एवं गतिविधि आधारित सीख"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ctet-paper2", "icon": "🔬", "title": "विज्ञान / सामाजिक अध्ययन (Paper 2)", "sub": "कक्षा 6–8 • 60 अंक", "children": [{"type": "note", "title": "Paper 2 विषय", "badge": "सिलेबस / जल्द अपडेट", "body": "गणित-विज्ञान या सामाजिक अध्ययन (SST) NCERT आधारित।", "bullets": ["इतिहास, भूगोल एवं नागरिक शास्त्र (NCERT 6–8)", "भौतिक, रसायन एवं जीव विज्ञान (NCERT 6–8)", "शिक्षणशास्त्र व पिछले प्रश्नपत्र"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ctet-pyq", "icon": "📝", "title": "Previous Year Papers (PYQ)", "sub": "हल सहित प्रश्नपत्र", "children": [{"type": "note", "title": "CTET PYQ सेट", "badge": "सिलेबस / जल्द अपडेट", "body": "पिछले वर्षों के ऑनलाइन व ऑफलाइन प्रश्नपत्र।", "bullets": ["Paper 1 PYQ (व्याख्या सहित)", "Paper 2 PYQ (व्याख्या सहित)", "महत्वपूर्ण टैग वर्ड्स (Positive / Negative)"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}], "ssc": [{"id": "ssc-math", "icon": "➗", "title": "गणित (Maths)", "sub": "Quant • CGL/CHSL/MTS/GD", "children": [{"type": "note", "title": "SSC गणित मुख्य अध्याय", "badge": "सिलेबस / जल्द अपडेट", "body": "अंकगणित और एडवांस मैथ के प्रमुख अध्याय।", "bullets": ["प्रतिशत, लाभ-हानि, छूट, साधारण व चक्रवृद्धि ब्याज", "अनुपात, औसत, समय-कार्य, चाल-समय-दूरी", "संख्या पद्धति, HCF/LCM, सरलीकरण", "बीजगणित, त्रिकोणमिति, ज्यामिति, क्षेत्रमिति"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ssc-reas", "icon": "🧩", "title": "रीजनिंग (Reasoning)", "sub": "Verbal & Non-Verbal", "children": [{"type": "note", "title": "SSC रीजनिंग मुख्य अध्याय", "badge": "सिलेबस / जल्द अपडेट", "body": "तेज़ और सटीक ऑप्शन-एलिमिनेशन ट्रिक्स।", "bullets": ["कोडिंग-डिकोडिंग, नंबर सीरीज़, एनालॉजी", "रक्त संबंध, दिशा परीक्षण, वेन आरेख", "न्याय निगमन (Syllogism), पासा, कैलेंडर", "दर्पण/जल प्रतिबिंब व कागज़ मोड़ना"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ssc-eng", "icon": "📘", "title": "अंग्रेज़ी (English)", "sub": "Grammar • Vocab • Cloze", "children": [{"type": "note", "title": "SSC English मुख्य विषय", "badge": "सिलेबस / जल्द अपडेट", "body": "सभी SSC परीक्षाओं में दोहराए जाने वाले नियम।", "bullets": ["Error Spotting, Sentence Improvement, Active/Passive, Narration", "Synonyms, Antonyms, Idioms & Phrases, One Word", "Cloze Test & Reading Comprehension"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ssc-gs", "icon": "🌍", "title": "सामान्य अध्ययन (GS / GK)", "sub": "इतिहास • भूगोल • संविधान • विज्ञान", "children": [{"type": "note", "title": "SSC GS मुख्य विषय", "badge": "सिलेबस / जल्द अपडेट", "body": "Static GK और मुख्य विषयों के शॉर्ट नोट्स।", "bullets": ["इतिहास (प्राचीन, मध्यकालीन, आधुनिक)", "भूगोल, भारतीय संविधान व अर्थव्यवस्था", "भौतिक, रसायन व जीव विज्ञान", "Static GK (नृत्य, पुस्तकें, पुरस्कार, खेल)"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ssc-comp", "icon": "💻", "title": "कंप्यूटर ज्ञान", "sub": "MS Office • Internet • Shortcuts", "children": [{"type": "note", "title": "कंप्यूटर मुख्य विषय", "badge": "सिलेबस / जल्द अपडेट", "body": "CGL/CHSL Tier-2 एवं अन्य परीक्षाओं हेतु।", "bullets": ["हार्डवेयर, सॉफ्टवेयर, मेमोरी", "MS Word, MS Excel, MS PowerPoint", "नेटवर्किंग, साइबर सुरक्षा व शॉर्टकट कीज़"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "ssc-pyq", "icon": "📝", "title": "SSC PYQ प्रैक्टिस सेट", "sub": "CGL • CHSL • MTS • GD", "children": [{"type": "note", "title": "पिछले वर्षों के प्रश्नपत्र", "badge": "सिलेबस / जल्द अपडेट", "body": "टॉपिक-वाइज़ और फुल मॉक टेस्ट सेट।", "bullets": ["SSC CGL PYQ सेट", "SSC CHSL 2026 प्रैक्टिस सेट", "SSC MTS व GD PYQ"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}], "rrb": [{"id": "rrb-math", "icon": "➗", "title": "गणित (Maths)", "sub": "NTPC • Group D • ALP • JE", "children": [{"type": "note", "title": "रेलवे गणित मुख्य अध्याय", "badge": "सिलेबस / जल्द अपडेट", "body": "RRB में लगातार पूछे जाने वाले महत्वपूर्ण अध्याय।", "bullets": ["संख्या पद्धति, दशमलव, भिन्न, LCM/HCF", "प्रतिशत, लाभ-हानि, SI/CI, अनुपात", "समय-कार्य, पाइप-टंकी, ट्रेन, नाव-धारा", "क्षेत्रमिति, त्रिकोणमिति, सांख्यिकी (Mean/Median/Mode)"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "rrb-reas", "icon": "🧩", "title": "रीजनिंग (Reasoning)", "sub": "30 अंक • स्कोरिंग विषय", "children": [{"type": "note", "title": "रेलवे रीजनिंग मुख्य अध्याय", "badge": "सिलेबस / जल्द अपडेट", "body": "सटीक और तेज़ हल के लिए।", "bullets": ["सादृश्यता (Analogy), संख्या व अक्षर श्रृंखला", "कथन और निष्कर्ष / तर्क / पूर्वधारणा", "पजल, बैठक व्यवस्था (Seating Arrangement)", "दिशा, रक्त संबंध, वेन आरेख"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "rrb-sci", "icon": "🔬", "title": "सामान्य विज्ञान (General Science)", "sub": "भौतिक • रसायन • जीव विज्ञान", "children": [{"type": "note", "title": "रेलवे विज्ञान (NCERT 9–10)", "badge": "सिलेबस / जल्द अपडेट", "body": "रेलवे परीक्षाओं का सबसे महत्वपूर्ण हिस्सा।", "bullets": ["भौतिक विज्ञान: गति, बल, कार्य-ऊर्जा, विद्युत, प्रकाश", "रसायन विज्ञान: आवर्त सारणी, अम्ल-क्षार, धातु-अधातु", "जीव विज्ञान: कोशिका, मानव तंत्र, रोग, विटामिन"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "rrb-ga", "icon": "🌍", "title": "सामान्य जागरूकता (GA / GK)", "sub": "इतिहास • भूगोल • संविधान • रेलवे", "children": [{"type": "note", "title": "सामान्य जागरूकता", "badge": "सिलेबस / जल्द अपडेट", "body": "रेलवे में पूछे जाने वाले मुख्य GK विषय।", "bullets": ["भारतीय इतिहास एवं राष्ट्रीय आंदोलन", "भारतीय भूगोल व नदियाँ, पर्वत, दर्रे", "भारतीय संविधान व पंचवर्षीय योजनाएँ", "भारतीय रेलवे से जुड़े महत्वपूर्ण तथ्य"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "rrb-pyq", "icon": "📝", "title": "RRB PYQ प्रैक्टिस सेट", "sub": "RRB Group D • RRB NTPC", "children": [{"id": "rrb-pyq-groupd", "icon": "🛠️", "title": "RRB Group D", "sub": "2025 • 2026 पेपर", "pill": "2 फ़ोल्डर", "children": [{"id": "rrb-groupd-2025", "icon": "📅", "title": "2025", "sub": "RRB Group D • PYQ सेट", "pill": "2025 पेपर", "children": [{"type": "note", "title": "RRB Group D — 2025 PYQ प्रश्नपत्र", "badge": "RRB Group D 2025", "body": "RRB Group D परीक्षा 2025 के शिफ्ट-वाइज़ हल प्रश्नपत्र एवं महत्वपूर्ण PYQ सेट इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 100 | समय: 90 मिनट | नेगेटिव मार्किंग: 1/3", "सामान्य विज्ञान: 25 | गणित: 25 | रीजनिंग: 30 | GA/CA: 20"], "tip": "इस फोल्डर में आप जब भी कोई 2025 का पेपर या सवाल भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-groupd-2026", "icon": "🗓️", "title": "2026", "sub": "RRB Group D • PYQ सेट", "pill": "2026 पेपर", "children": [{"type": "note", "title": "RRB Group D — 2026 PYQ प्रश्नपत्र", "badge": "RRB Group D 2026", "body": "RRB Group D परीक्षा 2026 के शिफ्ट-वाइज़ हल प्रश्नपत्र एवं महत्वपूर्ण PYQ सेट इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 100 | समय: 90 मिनट | नेगेटिव मार्किंग: 1/3", "सामान्य विज्ञान: 25 | गणित: 25 | रीजनिंग: 30 | GA/CA: 20"], "tip": "इस फोल्डर में आप जब भी कोई 2026 का पेपर या सवाल भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-pyq-ntpc", "icon": "🚄", "title": "RRB NTPC", "sub": "UG व Graduate Level • 2025 / 2026", "pill": "4 फ़ोल्डर", "children": [{"id": "rrb-ntpc-ug-2026", "title": "RRB NTPC UG PYQ 2026", "children": [{"type": "note", "title": "RRB NTPC UG PYQ 2026", "badge": "RRB NTPC PYQ", "body": "RRB NTPC UG PYQ 2026 के शिफ्ट-वाइज़ हल प्रश्नपत्र और प्रैक्टिस सेट इस फोल्डर में जोड़े जाएंगे।", "bullets": ["CBT-1 (100 प्रश्न): सामान्य जागरूकता (40), गणित (30), रीजनिंग (30)", "CBT-2 (120 प्रश्न): सामान्य जागरूकता (50), गणित (35), रीजनिंग (35)"], "tip": "इस फोल्डर में आप जब भी कोई पेपर या सवाल भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}], "cleanPoster": {"year": "2026", "exam": "RRB NTPC", "level": "Undergraduate Level", "badge": "PYQ पेपर", "theme": "yr2026"}}, {"id": "rrb-ntpc-grad-2026", "title": "RRB NTPC Graduate Level PYQ 2026", "children": [{"type": "note", "title": "RRB NTPC Graduate Level PYQ 2026", "badge": "RRB NTPC PYQ", "body": "RRB NTPC Graduate Level PYQ 2026 के शिफ्ट-वाइज़ हल प्रश्नपत्र और प्रैक्टिस सेट इस फोल्डर में जोड़े जाएंगे।", "bullets": ["CBT-1 (100 प्रश्न): सामान्य जागरूकता (40), गणित (30), रीजनिंग (30)", "CBT-2 (120 प्रश्न): सामान्य जागरूकता (50), गणित (35), रीजनिंग (35)"], "tip": "इस फोल्डर में आप जब भी कोई पेपर या सवाल भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}], "cleanPoster": {"year": "2026", "exam": "RRB NTPC", "level": "Graduate Level", "badge": "PYQ पेपर", "theme": "yr2026"}}, {"id": "rrb-ntpc-ug-2025", "title": "RRB NTPC UG PYQ 2025", "children": [{"type": "note", "title": "RRB NTPC UG PYQ 2025", "badge": "RRB NTPC PYQ", "body": "RRB NTPC UG PYQ 2025 के शिफ्ट-वाइज़ हल प्रश्नपत्र और प्रैक्टिस सेट इस फोल्डर में जोड़े जाएंगे।", "bullets": ["CBT-1 (100 प्रश्न): सामान्य जागरूकता (40), गणित (30), रीजनिंग (30)", "CBT-2 (120 प्रश्न): सामान्य जागरूकता (50), गणित (35), रीजनिंग (35)"], "tip": "इस फोल्डर में आप जब भी कोई पेपर या सवाल भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}], "cleanPoster": {"year": "2025", "exam": "RRB NTPC", "level": "Undergraduate Level", "badge": "PYQ पेपर", "theme": "yr2025"}}, {"id": "rrb-ntpc-grad-2025", "title": "RRB NTPC Graduate Level PYQ 2025", "children": [{"id": "rrb-ntpc-grad-2025-shift-1", "bigNum": "Shift 1", "title": "Shift 1", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s1-math", "testId": "ntpc-g25-s1-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 1", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 1)", "badge": "Shift 1 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 1 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 1 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s1-reas", "testId": "ntpc-g25-s1-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 1", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 1)", "badge": "Shift 1 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 1 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 1 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s1-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 1", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 1)", "badge": "Shift 1 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 1 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 1 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-2", "bigNum": "Shift 2", "title": "Shift 2", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s2-math", "testId": "ntpc-g25-s2-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 2", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 2)", "badge": "Shift 2 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 2 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 2 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s2-reas", "testId": "ntpc-g25-s2-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 2", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 2)", "badge": "Shift 2 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 2 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 2 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s2-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 2", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 2)", "badge": "Shift 2 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 2 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 2 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-3", "bigNum": "Shift 3", "title": "Shift 3", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s3-math", "testId": "ntpc-g25-s3-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 3", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 3)", "badge": "Shift 3 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 3 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 3 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s3-reas", "testId": "ntpc-g25-s3-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 3", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 3)", "badge": "Shift 3 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 3 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 3 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s3-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 3", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 3)", "badge": "Shift 3 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 3 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 3 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-4", "bigNum": "Shift 4", "title": "Shift 4", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s4-math", "testId": "ntpc-g25-s4-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 4", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 4)", "badge": "Shift 4 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 4 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 4 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s4-reas", "testId": "ntpc-g25-s4-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 4", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 4)", "badge": "Shift 4 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 4 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 4 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s4-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 4", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 4)", "badge": "Shift 4 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 4 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 4 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-5", "bigNum": "Shift 5", "title": "Shift 5", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s5-math", "testId": "ntpc-g25-s5-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 5", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 5)", "badge": "Shift 5 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 5 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 5 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s5-reas", "testId": "ntpc-g25-s5-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 5", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 5)", "badge": "Shift 5 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 5 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 5 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s5-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 5", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 5)", "badge": "Shift 5 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 5 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 5 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-6", "bigNum": "Shift 6", "title": "Shift 6", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s6-math", "testId": "ntpc-g25-s6-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 6", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 6)", "badge": "Shift 6 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 6 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 6 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s6-reas", "testId": "ntpc-g25-s6-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 6", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 6)", "badge": "Shift 6 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 6 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 6 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s6-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 6", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 6)", "badge": "Shift 6 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 6 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 6 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-7", "bigNum": "Shift 7", "title": "Shift 7", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s7-math", "testId": "ntpc-g25-s7-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 7", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 7)", "badge": "Shift 7 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 7 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 7 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s7-reas", "testId": "ntpc-g25-s7-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 7", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 7)", "badge": "Shift 7 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 7 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 7 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s7-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 7", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 7)", "badge": "Shift 7 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 7 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 7 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-8", "bigNum": "Shift 8", "title": "Shift 8", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s8-math", "testId": "ntpc-g25-s8-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 8", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 8)", "badge": "Shift 8 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 8 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 8 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s8-reas", "testId": "ntpc-g25-s8-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 8", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 8)", "badge": "Shift 8 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 8 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 8 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s8-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 8", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 8)", "badge": "Shift 8 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 8 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 8 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-9", "bigNum": "Shift 9", "title": "Shift 9", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s9-math", "testId": "ntpc-g25-s9-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 9", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 9)", "badge": "Shift 9 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 9 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 9 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s9-reas", "testId": "ntpc-g25-s9-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 9", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 9)", "badge": "Shift 9 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 9 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 9 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s9-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 9", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 9)", "badge": "Shift 9 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 9 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 9 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-10", "bigNum": "Shift 10", "title": "Shift 10", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s10-math", "testId": "ntpc-g25-s10-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 10", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 10)", "badge": "Shift 10 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 10 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 10 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s10-reas", "testId": "ntpc-g25-s10-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 10", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 10)", "badge": "Shift 10 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 10 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 10 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s10-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 10", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 10)", "badge": "Shift 10 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 10 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 10 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-11", "bigNum": "Shift 11", "title": "Shift 11", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s11-math", "testId": "ntpc-g25-s11-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 11", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 11)", "badge": "Shift 11 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 11 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 11 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s11-reas", "testId": "ntpc-g25-s11-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 11", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 11)", "badge": "Shift 11 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 11 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 11 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s11-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 11", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 11)", "badge": "Shift 11 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 11 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 11 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-12", "bigNum": "Shift 12", "title": "Shift 12", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s12-math", "testId": "ntpc-g25-s12-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 12", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 12)", "badge": "Shift 12 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 12 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 12 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s12-reas", "testId": "ntpc-g25-s12-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 12", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 12)", "badge": "Shift 12 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 12 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 12 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s12-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 12", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 12)", "badge": "Shift 12 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 12 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 12 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-13", "bigNum": "Shift 13", "title": "Shift 13", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s13-math", "testId": "ntpc-g25-s13-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 13", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 13)", "badge": "Shift 13 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 13 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 13 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s13-reas", "testId": "ntpc-g25-s13-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 13", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 13)", "badge": "Shift 13 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 13 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 13 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s13-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 13", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 13)", "badge": "Shift 13 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 13 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 13 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-14", "bigNum": "Shift 14", "title": "Shift 14", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s14-math", "testId": "ntpc-g25-s14-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 14", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 14)", "badge": "Shift 14 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 14 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 14 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s14-reas", "testId": "ntpc-g25-s14-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 14", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 14)", "badge": "Shift 14 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 14 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 14 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s14-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 14", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 14)", "badge": "Shift 14 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 14 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 14 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-15", "bigNum": "Shift 15", "title": "Shift 15", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s15-math", "testId": "ntpc-g25-s15-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 15", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 15)", "badge": "Shift 15 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 15 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 15 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s15-reas", "testId": "ntpc-g25-s15-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 15", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 15)", "badge": "Shift 15 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 15 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 15 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s15-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 15", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 15)", "badge": "Shift 15 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 15 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 15 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-16", "bigNum": "Shift 16", "title": "Shift 16", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s16-math", "testId": "ntpc-g25-s16-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 16", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 16)", "badge": "Shift 16 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 16 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 16 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s16-reas", "testId": "ntpc-g25-s16-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 16", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 16)", "badge": "Shift 16 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 16 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 16 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s16-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 16", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 16)", "badge": "Shift 16 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 16 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 16 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-17", "bigNum": "Shift 17", "title": "Shift 17", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s17-math", "testId": "ntpc-g25-s17-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 17", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 17)", "badge": "Shift 17 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 17 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 17 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s17-reas", "testId": "ntpc-g25-s17-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 17", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 17)", "badge": "Shift 17 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 17 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 17 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s17-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 17", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 17)", "badge": "Shift 17 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 17 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 17 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-18", "bigNum": "Shift 18", "title": "Shift 18", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s18-math", "testId": "ntpc-g25-s18-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 18", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 18)", "badge": "Shift 18 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 18 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 18 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s18-reas", "testId": "ntpc-g25-s18-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 18", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 18)", "badge": "Shift 18 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 18 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 18 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s18-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 18", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 18)", "badge": "Shift 18 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 18 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 18 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-19", "bigNum": "Shift 19", "title": "Shift 19", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s19-math", "testId": "ntpc-g25-s19-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 19", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 19)", "badge": "Shift 19 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 19 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 19 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s19-reas", "testId": "ntpc-g25-s19-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 19", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 19)", "badge": "Shift 19 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 19 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 19 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s19-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 19", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 19)", "badge": "Shift 19 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 19 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 19 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-20", "bigNum": "Shift 20", "title": "Shift 20", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s20-math", "testId": "ntpc-g25-s20-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 20", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 20)", "badge": "Shift 20 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 20 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 20 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s20-reas", "testId": "ntpc-g25-s20-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 20", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 20)", "badge": "Shift 20 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 20 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 20 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s20-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 20", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 20)", "badge": "Shift 20 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 20 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 20 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-21", "bigNum": "Shift 21", "title": "Shift 21", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s21-math", "testId": "ntpc-g25-s21-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 21", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 21)", "badge": "Shift 21 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 21 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 21 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s21-reas", "testId": "ntpc-g25-s21-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 21", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 21)", "badge": "Shift 21 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 21 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 21 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s21-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 21", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 21)", "badge": "Shift 21 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 21 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 21 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-22", "bigNum": "Shift 22", "title": "Shift 22", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s22-math", "testId": "ntpc-g25-s22-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 22", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 22)", "badge": "Shift 22 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 22 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 22 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s22-reas", "testId": "ntpc-g25-s22-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 22", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 22)", "badge": "Shift 22 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 22 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 22 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s22-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 22", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 22)", "badge": "Shift 22 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 22 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 22 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-23", "bigNum": "Shift 23", "title": "Shift 23", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s23-math", "testId": "ntpc-g25-s23-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 23", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 23)", "badge": "Shift 23 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 23 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 23 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s23-reas", "testId": "ntpc-g25-s23-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 23", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 23)", "badge": "Shift 23 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 23 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 23 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s23-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 23", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 23)", "badge": "Shift 23 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 23 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 23 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}, {"id": "rrb-ntpc-grad-2025-shift-24", "bigNum": "Shift 24", "title": "Shift 24", "sub": "NTPC Graduate 2025", "pill": "3 विषय", "children": [{"id": "rrb-ntpc-grad-2025-s24-math", "testId": "ntpc-g25-s24-math", "bigSubj": true, "icon": "➗", "title": "गणित", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 24", "children": [{"type": "note", "title": "गणित — RRB NTPC Graduate Level 2025 (Shift 24)", "badge": "Shift 24 • गणित", "body": "RRB NTPC Graduate Level 2025 की Shift 24 के गणित के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "ट्रिक: बिना x माने 1–2 लाइन में तेज़ हल और ऑप्शन-एलिमिनेशन"], "tip": "जब भी आप Shift 24 के गणित के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s24-reas", "testId": "ntpc-g25-s24-reas", "bigSubj": true, "icon": "🧩", "title": "रीजनिंग", "sub": "30 प्रश्न • लाइव टेस्ट", "pill": "Shift 24", "children": [{"type": "note", "title": "रीजनिंग — RRB NTPC Graduate Level 2025 (Shift 24)", "badge": "Shift 24 • रीजनिंग", "body": "RRB NTPC Graduate Level 2025 की Shift 24 के रीजनिंग के सभी 30 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 30", "त्वरित पैटर्न पहचान और आसान हिंदी व्याख्या सहित"], "tip": "जब भी आप Shift 24 के रीजनिंग के प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}, {"id": "rrb-ntpc-grad-2025-s24-gs", "bigSubj": true, "icon": "🌍", "title": "सामान्य अध्ययन (GS)", "sub": "40 प्रश्न", "pill": "Shift 24", "children": [{"type": "note", "title": "सामान्य अध्ययन (GS) — RRB NTPC Graduate Level 2025 (Shift 24)", "badge": "Shift 24 • सामान्य अध्ययन", "body": "RRB NTPC Graduate Level 2025 की Shift 24 के सामान्य अध्ययन (इतिहास, भूगोल, संविधान, विज्ञान, करेंट अफेयर्स) के सभी 40 हल प्रश्न इस फोल्डर में जोड़े जाएंगे।", "bullets": ["कुल प्रश्न: 40", "NTPC का सबसे ज़्यादा अंक दिलाने वाला खंड"], "tip": "जब भी आप Shift 24 के GS प्रश्न भेजेंगे, मैं सीधे यहीं जोड़ दूँगा।"}]}]}], "cleanPoster": {"year": "2025", "exam": "RRB NTPC", "level": "Graduate Level", "badge": "PYQ • 24 शिफ्ट", "theme": "yr2025"}}]}], "pill": "2 फ़ोल्डर"}], "upsc": [{"id": "upsc-hist", "icon": "🏛️", "title": "इतिहास (History)", "sub": "प्राचीन • मध्यकालीन • आधुनिक • कला", "children": [{"type": "note", "title": "इतिहास मुख्य खंड", "badge": "सिलेबस / जल्द अपडेट", "body": "NCERT एवं मानक पुस्तकों पर आधारित नोट्स।", "bullets": ["प्राचीन भारत (सिंधु घाटी, वैदिक, मौर्य, गुप्त)", "मध्यकालीन भारत (दिल्ली सल्तनत, मुगल काल)", "आधुनिक भारत (1857 की क्रांति, राष्ट्रीय आंदोलन)", "कला एवं संस्कृति (स्थापत्य, नृत्य, साहित्य)"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "upsc-geo", "icon": "🗺️", "title": "भूगोल (Geography)", "sub": "भारत एवं विश्व भूगोल", "children": [{"type": "note", "title": "भूगोल मुख्य खंड", "badge": "सिलेबस / जल्द अपडेट", "body": "मानचित्र आधारित और अवधारणात्मक नोट्स।", "bullets": ["भौतिक भूगोल (जलवायु, भू-आकृति विज्ञान)", "भारत का भूगोल (नदियाँ, मानसून, मिट्टी, खनिज)", "विश्व भूगोल एवं प्रमुख मानचित्र स्थल"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "upsc-pol", "icon": "⚖️", "title": "भारतीय राजव्यवस्था (Polity)", "sub": "संविधान • शासन • पंचायती राज", "children": [{"type": "note", "title": "राजव्यवस्था मुख्य खंड", "badge": "सिलेबस / जल्द अपडेट", "body": "अनुच्छेद, संशोधन एवं महत्वपूर्ण निर्णय।", "bullets": ["मौलिक अधिकार, नीति निदेशक तत्व व कर्तव्य", "संसद, राष्ट्रपति, प्रधानमंत्री व न्यायपालिका", "संवैधानिक निकाय एवं पंचायती राज व्यवस्था", "प्रमुख संविधान संशोधन"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "upsc-eco", "icon": "📊", "title": "अर्थव्यवस्था (Economy)", "sub": "बजट • RBI • योजनाएँ", "children": [{"type": "note", "title": "अर्थव्यवस्था मुख्य खंड", "badge": "सिलेबस / जल्द अपडेट", "body": "बुनियादी अवधारणाएँ और समसामयिक आंकड़े।", "bullets": ["राष्ट्रीय आय, GDP, मुद्रास्फीति", "बैंकिंग प्रणाली एवं RBI की मौद्रिक नीति", "केंद्रीय बजट, आर्थिक सर्वेक्षण व सरकारी योजनाएँ"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "upsc-up", "icon": "📍", "title": "उत्तर प्रदेश विशेष (UP Special)", "sub": "UP PCS विशेष खंड", "children": [{"type": "note", "title": "UP PCS विशेष विषय", "badge": "सिलेबस / जल्द अपडेट", "body": "UPPCS प्रारंभिक एवं मुख्य परीक्षा के लिए अनिवार्य।", "bullets": ["यूपी का इतिहास, कला, मेले एवं प्रमुख स्थल", "यूपी की नदियाँ, कृषि, वन एवं वन्यजीव अभयारण्य", "यूपी बजट, जनगणना व सरकारी योजनाएँ"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "upsc-env", "icon": "🌱", "title": "पर्यावरण एवं विज्ञान-प्रौद्योगिकी", "sub": "Environment • Sci-Tech", "children": [{"type": "note", "title": "पर्यावरण व विज्ञान", "badge": "सिलेबस / जल्द अपडेट", "body": "प्रारंभिक परीक्षा का उच्च-वेटेज भाग।", "bullets": ["पारिस्थितिकी, जैव विविधता व राष्ट्रीय उद्यान", "जलवायु परिवर्तन व अंतर्राष्ट्रीय सम्मेलन", "अंतरिक्ष (ISRO), रक्षा, AI एवं जैव प्रौद्योगिकी"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}, {"id": "upsc-csat", "icon": "🧮", "title": "CSAT एवं मुख्य परीक्षा (Mains)", "sub": "उत्तर लेखन • निबंध • एथिक्स", "children": [{"type": "note", "title": "CSAT व Mains रणनीति", "badge": "सिलेबस / जल्द अपडेट", "body": "क्वालिफाइंग पेपर और मुख्य परीक्षा मार्गदर्शन।", "bullets": ["CSAT: गद्यांश, गणित व तार्किक योग्यता", "Mains GS पेपर 1, 2, 3, 4 (Ethics) ढाँचा", "निबंध लेखन एवं पिछले वर्षों के PYQ"], "tip": "इस फोल्डर में साजिद सर द्वारा पूरा मटेरियल, शॉर्ट नोट्स, PYQ और प्रैक्टिस सेट लगातार जोड़े जा रहे हैं।"}]}]};
   var IA_MODE_META = {
@@ -9841,7 +10013,7 @@ body.dark #Menu-light .pro-light {
 
   function updateHeaderTitle() {
     var tEl = overlay.querySelector('.ia10-top-title');
-    var meta = IA_MODE_META[currentMode] || IA_MODE_META.class10;
+    var meta = IA_MODE_META[currentMode] || { label: (stack[0] && stack[0].label) || 'फ़ोल्डर', icon: '📁' };
     if (tEl) tEl.textContent = meta.title;
   }
 
@@ -9940,8 +10112,17 @@ body.dark #Menu-light .pro-light {
           (it.pill ? '<span class="ia10-pill">' + esc(it.pill) + '</span>' : '') +
           '</button>';
       } else if (it.bigSubj) {
-        html += '<button type="button" class="ia10-card ia10-bigsubj-card" data-mode="' + mode + '" data-idx="' + origIdx + '">' +
+        html += '<button type="button" class="ia10-card ia10-bigsubj-card' + (it.anim && it.anim !== 'none' ? ' ia-anim-' + esc(it.anim) : '') + '" data-mode="' + mode + '" data-idx="' + origIdx + '">' +
           '<div class="ia10-icon ia10-bigsubj-icon">' + (it.icon || '📁') + '</div>' +
+          ((function(){
+            try {
+              var _tid = it.testId || it.liveQuizId;
+              if (!_tid) return '';
+              var _pm = JSON.parse(localStorage.getItem('ia_quiz_progress_v1') || '{}') || {};
+              var _r = _pm[_tid];
+              return _r ? '<span class="ia10-live-badge">✅ Attempted ' + (_r.right||0) + '/' + (_r.total||0) + '</span>' : '';
+            } catch(e){ return ''; }
+          })()) +
           '<div class="ia10-bigsubj-title">' + esc(it.title || it.name) + '</div>' +
           (it.sub ? '<div class="ia10-card-sub">' + esc(it.sub) + '</div>' : '') +
           (it.pill ? '<span class="ia10-pill">' + esc(it.pill) + '</span>' : '') +
@@ -9964,9 +10145,9 @@ body.dark #Menu-light .pro-light {
     searchEl.style.display = (st.type === 'person' || st.type === 'note') ? 'none' : 'block';
 
     if (st.type === 'root') {
-      var rootMeta = IA_MODE_META[currentMode] || IA_MODE_META.class10; viewEl.innerHTML = renderFolderGrid(rootMeta.label + ' — विषय फ़ोल्डर चुनें', currentTree.items, 'root');
+      var rootMeta = IA_MODE_META[currentMode] || { label: st.label || 'फ़ोल्डर' }; viewEl.innerHTML = renderFolderGrid(rootMeta.label + ' — फ़ोल्डर चुनें', iaMergeLiveItems(currentMode, currentTree.items), 'root');
     } else if (st.type === 'folder') {
-      viewEl.innerHTML = renderFolderGrid(st.label + ' — फ़ोल्डर चुनें', st.items, 'folder');
+      viewEl.innerHTML = renderFolderGrid(st.label + ' — फ़ोल्डर चुनें', iaMergeLiveItems(st.nodeId, st.items), 'folder');
     } else if (st.type === 'jeevan') {
       viewEl.innerHTML =
         '<div class="ia10-sec-title">जीवन परिचय — श्रेणी चुनें</div>' +
@@ -10134,14 +10315,17 @@ body.dark #Menu-light .pro-light {
       var mode = c.getAttribute('data-mode');
       var idx = Number(c.getAttribute('data-idx'));
       var st = stack[stack.length - 1];
-      var list = mode === 'root' ? currentTree.items : st.items;
+      var list = mode === 'root' ? iaMergeLiveItems(currentMode, currentTree.items) : iaMergeLiveItems(st.nodeId, st.items);
       var item = list[idx];
       if (!item) return;
-      if (item.testId && window.iaOpenQuiz) { window.iaOpenQuiz(item.testId); return; }
+      if (item.liveHtmlUrl && window.IA_OPEN_HTML) { window.IA_OPEN_HTML(item.liveHtmlUrl, item.title); return; }
+      if (item.liveQuizId && window.IA_OPEN_CUSTOM_QUIZ) { window.IA_OPEN_CUSTOM_QUIZ(item.liveQuizId); return; }
+      var hasLiveChild = item.id && window.IA_LIVE && window.IA_LIVE.folderItems && Array.isArray(window.IA_LIVE.folderItems[item.id]) && window.IA_LIVE.folderItems[item.id].length > 0;
+      if (item.testId && !hasLiveChild && window.iaOpenQuiz) { window.iaOpenQuiz(item.testId); return; }
       if (item.type === 'jeevan') push({ type:'jeevan', label:item.title });
       else if (item.type === 'c12_authors') push({ type:'plist', key:'c12_authors', label:'प्रमुख लेखक (12th)' });
       else if (item.type === 'c12_poets') push({ type:'plist', key:'c12_poets', label:'प्रमुख कवि (12th)' });
-      else if (item.children || item.items) push({ type:'folder', items:(item.children || item.items), label:item.title });
+      else if (item.isFolder || item.children || item.items || hasLiveChild) push({ type:'folder', nodeId:item.id, items:(item.children || item.items || []), label:item.title });
       else push({ type:'note', item:item, label:item.title });
       return;
     }
@@ -11136,6 +11320,12 @@ body.dark #Menu-light .pro-light {
       else if (state.answers[i] === qs[i].ans) ok++;
       else bad++;
     }
+    try {
+      var _qid = state.quizId || (qz && qz.id) || '';
+      if (_qid && typeof window.IA_RECORD_QUIZ_ATTEMPT === 'function') {
+        window.IA_RECORD_QUIZ_ATTEMPT(_qid, ok, total);
+      }
+    } catch(e){}
     var attempted = ok + bad;
     var score = (ok * qz.pos) - (bad * qz.neg);
     var acc = attempted > 0 ? Math.round((ok / attempted) * 100) : 0;
@@ -11368,11 +11558,31 @@ body.dark #Menu-light .pro-light {
   window.iaOpenQuiz = function(id){
     var qz = IA_QUIZZES[id];
     if (!qz) return;
+    window._iaLastQuizId = id;
+    try { state.quizId = id; } catch(e){}
     var m = ensureStartModal();
     _smPendingId = id;
     var qCount = qz.questions ? qz.questions.length : 0;
     var mins = Math.max(1, Math.round((qz.durationSec || 1800) / 60));
-    document.getElementById('iaq-sm-title').textContent = (qz.title || 'मॉक टेस्ट') + ' — टेस्ट शुरू करें';
+    var _att = null;
+    try { _att = (JSON.parse(localStorage.getItem('ia_quiz_progress_v1') || '{}') || {})[id] || null; } catch(e){}
+    document.getElementById('iaq-sm-title').textContent = (qz.title || 'मॉक टेस्ट') + (_att ? ' — ✅ Attempted' : ' — टेस्ट शुरू करें');
+    var _smGo = document.getElementById('iaq-sm-go') || m.querySelector('.iaq-sm-go, button.primary, button[data-go]');
+    if (_smGo) _smGo.textContent = _att ? '🔄 दोबारा टेस्ट दें' : '▶ टेस्ट शुरू करें';
+    var _attBox = document.getElementById('iaq-sm-att-box');
+    if (!_attBox) {
+      _attBox = document.createElement('div');
+      _attBox.id = 'iaq-sm-att-box';
+      _attBox.style.cssText = 'margin:8px 0;padding:8px 10px;border-radius:10px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-size:13px;font-weight:800;text-align:center;';
+      var _st = document.getElementById('iaq-sm-sub');
+      if (_st && _st.parentNode) _st.parentNode.insertBefore(_attBox, _st.nextSibling);
+    }
+    if (_att) {
+      _attBox.style.display = 'block';
+      _attBox.textContent = '✅ सबमिट / Attempted — पिछला स्कोर: ' + (_att.right || 0) + ' / ' + (_att.total || qCount);
+    } else {
+      _attBox.style.display = 'none';
+    }
     document.getElementById('iaq-sm-sub').textContent = qz.sub || '';
     document.getElementById('iaq-sm-q').textContent = String(qCount);
     document.getElementById('iaq-sm-t').textContent = mins + ' मिनट';
@@ -11859,21 +12069,56 @@ body.dark #Menu-light .pro-light {
       } else {
         bodyEl.innerHTML =
           '<div style="font-size:12.5px;opacity:.85;margin-bottom:6px;">लॉगिन करने से आपका स्कोर और हल किए गए प्रैक्टिस सेट हर फ़ोन में सुरक्षित रहेंगे। (लॉगिन वैकल्पिक है — अभी तक हल किए गए सेट: <strong>' + progCount + '</strong>)</div>' +
-          '<input class="ia-stu-inp" id="iaStuEm" type="email" placeholder="आपकी ईमेल (जैसे: name@gmail.com)"/>' +
-          '<input class="ia-stu-inp" id="iaStuPw" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)"/>' +
+          '<input class="ia-stu-inp" id="iaStuEm" type="email" autocomplete="email" placeholder="आपकी ईमेल (जैसे: name@gmail.com)"/>' +
+          '<div style="position:relative;">' +
+            '<input class="ia-stu-inp" id="iaStuPw" type="password" autocomplete="current-password" style="padding-right:42px;" placeholder="पासवर्ड (कम से कम 6 अक्षर)"/>' +
+            '<button type="button" id="iaStuPwEye" style="position:absolute;right:8px;top:50%;transform:translateY(-35%);border:0;background:transparent;font-size:16px;cursor:pointer;">👁️</button>' +
+          '</div>' +
           '<button type="button" class="ia-stu-btn" id="iaStuLogin">🔐 लॉगिन करें</button>' +
           '<button type="button" class="ia-stu-btn-sec" id="iaStuSignup">➕ नया अकाउंट बनाएँ</button>';
 
-        function doAuth(endpoint){
-          var em = document.getElementById('iaStuEm').value.trim();
-          var pw = document.getElementById('iaStuPw').value;
-          if (!em || pw.length < 6) { showMsg('⚠️ सही ईमेल और कम से कम 6 अक्षर का पासवर्ड डालें।'); return; }
-          showMsg('⏳ कृपया रुकें...');
+        var eyeBtn = document.getElementById('iaStuPwEye');
+        var pwInp = document.getElementById('iaStuPw');
+        if (eyeBtn && pwInp) {
+          eyeBtn.addEventListener('click', function(){
+            pwInp.type = pwInp.type === 'password' ? 'text' : 'password';
+            eyeBtn.textContent = pwInp.type === 'password' ? '👁️' : '🙈';
+          });
+        }
+
+        function mapErr(code){
+          var c = String(code || '').toUpperCase();
+          if (c.indexOf('EMAIL_NOT_FOUND') !== -1) return 'यह ईमेल रजिस्टर नहीं है — पहले "+ नया अकाउंट बनाएँ" दबाएँ।';
+          if (c.indexOf('INVALID_PASSWORD') !== -1 || c.indexOf('INVALID_LOGIN_CREDENTIALS') !== -1) return 'ईमेल या पासवर्ड गलत है। (नए यूज़र पहले "+ नया अकाउंट बनाएँ" दबाएँ)';
+          if (c.indexOf('EMAIL_EXISTS') !== -1) return 'यह ईमेल पहले से बनी है — सीधे "🔐 लॉगिन करें" दबाएँ।';
+          if (c.indexOf('INVALID_EMAIL') !== -1) return 'सही ईमेल पता लिखें (जैसे name@gmail.com)।';
+          if (c.indexOf('WEAK_PASSWORD') !== -1) return 'कम से कम 6 अक्षर का पासवर्ड डालें।';
+          if (c.indexOf('TOO_MANY_ATTEMPTS') !== -1) return 'बहुत बार गलत कोशिश हुई — थोड़ी देर बाद प्रयास करें।';
+          return code || 'लॉगिन नहीं हो सका, दोबारा प्रयास करें।';
+        }
+
+        function doAuth(endpoint, btn){
+          var emEl = document.getElementById('iaStuEm');
+          var pwEl = document.getElementById('iaStuPw');
+          var em = (emEl ? emEl.value : '').trim();
+          var pw = pwEl ? pwEl.value : '';
+          if (!em || em.indexOf('@') === -1) { showMsg('⚠️ कृपया सही ईमेल लिखें (जैसे name@gmail.com)।'); return; }
+          if (pw.length < 6) { showMsg('⚠️ कम से कम 6 अक्षर का पासवर्ड डालें।'); return; }
+          var origTxt = btn ? btn.textContent : '';
+          var b1 = document.getElementById('iaStuLogin');
+          var b2 = document.getElementById('iaStuSignup');
+          if (b1) b1.disabled = true;
+          if (b2) b2.disabled = true;
+          if (btn) btn.textContent = '⏳ कृपया रुकें...';
+          showMsg('⏳ सर्वर से संपर्क हो रहा है...');
           fetch('https://identitytoolkit.googleapis.com/v1/accounts:' + endpoint + '?key=' + FB_API_KEY, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email: em, password: pw, returnSecureToken: true })
           }).then(function(r){ return r.json(); }).then(function(d){
+            if (b1) b1.disabled = false;
+            if (b2) b2.disabled = false;
+            if (btn) btn.textContent = origTxt;
             if (d && d.idToken) {
               saveStu({
                 email: d.email || em,
@@ -11884,17 +12129,20 @@ body.dark #Menu-light .pro-light {
               });
               updatePill();
               syncProgressCloud(true);
-              showMsg('✅ सफलतापूर्वक जुड़ गए!');
+              showMsg('✅ सफलतापूर्वक लॉगिन हो गए!');
               setTimeout(closeModal, 700);
             } else {
-              showMsg('❌ ' + ((d && d.error && d.error.message) || 'गलत ईमेल या पासवर्ड'));
+              showMsg('❌ ' + mapErr(d && d.error && d.error.message));
             }
           }).catch(function(){
-            showMsg('❌ इंटरनेट कनेक्शन चेक करें।');
+            if (b1) b1.disabled = false;
+            if (b2) b2.disabled = false;
+            if (btn) btn.textContent = origTxt;
+            showMsg('❌ नेटवर्क कनेक्शन नहीं मिला — कृपया GitHub लाइव लिंक या Inqlaab Academy ऐप में लॉगिन करें।');
           });
         }
-        document.getElementById('iaStuLogin').addEventListener('click', function(){ doAuth('signInWithPassword'); });
-        document.getElementById('iaStuSignup').addEventListener('click', function(){ doAuth('signUp'); });
+        document.getElementById('iaStuLogin').addEventListener('click', function(){ doAuth('signInWithPassword', this); });
+        document.getElementById('iaStuSignup').addEventListener('click', function(){ doAuth('signUp', this); });
       }
       modal.classList.add('open');
     }
@@ -12012,6 +12260,11 @@ body.dark #Menu-light .pro-light {
             (cf.sub ? '<span class="ia-dyn-sub">' + esc(cf.sub) + '</span>' : '') +
             '<span class="ia-dyn-btn">ओपन करें →</span>';
           card.addEventListener('click', function(){
+            var _cfItems = (window.IA_LIVE && window.IA_LIVE.folderItems && Array.isArray(window.IA_LIVE.folderItems[cf.id])) ? window.IA_LIVE.folderItems[cf.id] : [];
+            if (_cfItems.length && typeof window.IA_OPEN_CUSTOM_ROOT === 'function') {
+              window.IA_OPEN_CUSTOM_ROOT(cf.id, cf.title);
+              return;
+            }
             if (cf.url && /^https?:\/\//i.test(cf.url) && !cf.content) {
               window.open(cf.url, '_blank', 'noopener,noreferrer');
             } else {
@@ -12039,6 +12292,325 @@ body.dark #Menu-light .pro-light {
       window.IA_RENDER_LIVE();
     }
     setTimeout(function(){ try { applyFullOverrides(); } catch(e){} }, 500);
+  })();
+  </script>
+
+
+  <!-- In-App Fullscreen HTML Test / Notes Viewer (Instant Back Exit, Zero Confirm Popup) -->
+  <div id="ia-html-viewer" aria-hidden="true">
+    <div class="ia-hv-bar">
+      <button type="button" class="ia-hv-back" id="iaHvBack">← वापस</button>
+      <div class="ia-hv-title" id="iaHvTitle">लोड हो रहा है...</div>
+    </div>
+    <iframe class="ia-hv-frame" id="iaHvFrame" title="Inqlaab Content Viewer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+  </div>
+
+
+  <!-- Inqlaab Pro CMS Runtime Engine (Shared: Student & Admin) -->
+  <script type="text/javascript">
+  (function(){
+    var ANIM_CLASSES = ['ia-anim-bounce','ia-anim-blink','ia-anim-float','ia-anim-shake','ia-anim-glow','ia-anim-swing','ia-anim-zoom'];
+    window.IA_ANIM_OPTIONS = [
+      { v: 'none', t: 'None (सामान्य)' },
+      { v: 'bounce', t: 'Jump / Bounce (कूदता हुआ)' },
+      { v: 'blink', t: 'Blink / Pulse (ब्लिंक / चमकता)' },
+      { v: 'float', t: 'Float / Move (स्मूथ मूव)' },
+      { v: 'shake', t: 'Shake / Wiggle (हिलता हुआ)' },
+      { v: 'glow', t: 'Glow (बॉर्डर ग्लो)' },
+      { v: 'swing', t: 'Swing (झूलता हुआ)' },
+      { v: 'zoom', t: 'Zoom (बड़ा-छोटा)' }
+    ];
+
+    function setAnim(el, anim){
+      if (!el) return;
+      ANIM_CLASSES.forEach(function(c){ el.classList.remove(c); });
+      if (anim && anim !== 'none') el.classList.add('ia-anim-' + anim);
+    }
+    window.IA_SET_ANIM = setAnim;
+
+    function esc(s){
+      return String(s || '').replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    /* Fullscreen In-App HTML Viewer (Instant Back Exit — Zero Confirm Popup) */
+    var hv = document.getElementById('ia-html-viewer');
+    var hvFrame = document.getElementById('iaHvFrame');
+    var hvTitle = document.getElementById('iaHvTitle');
+    var hvBack = document.getElementById('iaHvBack');
+
+    function closeHtmlViewer(fromPop){
+      if (!hv || !hv.classList.contains('open')) return;
+      hv.classList.remove('open');
+      hv.setAttribute('aria-hidden', 'true');
+      if (hvFrame) hvFrame.src = 'about:blank';
+      if (!fromPop && history.state && history.state.iaHv) {
+        try { history.back(); } catch(e){}
+      }
+    }
+    window.IA_OPEN_HTML = function(url, title){
+      if (!hv || !hvFrame) { window.open(url, '_blank'); return; }
+      hvTitle.textContent = title || 'Inqlaab Academy';
+      hvFrame.src = url;
+      hv.classList.add('open');
+      hv.setAttribute('aria-hidden', 'false');
+      try { history.pushState({ iaHv: true }, ''); } catch(e){}
+    };
+    if (hvBack) hvBack.addEventListener('click', function(){ closeHtmlViewer(false); });
+    window.addEventListener('popstate', function(){
+      if (hv && hv.classList.contains('open')) closeHtmlViewer(true);
+    });
+
+    /* Build Running Test / Breaking Alert Ribbon */
+    function ensureRibbon(){
+      var rb = document.getElementById('ia-running-ribbon');
+      if (rb) return rb;
+      var anchor = document.getElementById('HTML2') || document.getElementById('Image6');
+      if (!anchor || !anchor.parentNode) return null;
+      rb = document.createElement('div');
+      rb.id = 'ia-running-ribbon';
+      rb.setAttribute('role', 'button');
+      anchor.parentNode.insertBefore(rb, anchor.nextSibling);
+      return rb;
+    }
+
+    function applyProLive(){
+      var s = window.IA_LIVE || {};
+      if (!s.folderItems || typeof s.folderItems !== 'object') s.folderItems = {};
+      if (!s.folders || typeof s.folders !== 'object') s.folders = {};
+
+      /* Running Alert / Running Test Ribbon */
+      var r = s.ribbon || {};
+      var rb = ensureRibbon();
+      if (rb) {
+        if (r.enabled && r.text) {
+          rb.className = 'open';
+          rb.style.background = r.color || '#dc2626';
+          rb.innerHTML = '<span>' + esc(r.icon || '🔥') + '</span><span>' + esc(r.text) + '</span>';
+          setAnim(rb, r.anim || 'blink');
+          rb.onclick = function(){
+            if (r.url && /^https?:\/\//i.test(r.url)) {
+              if (/\.html(\?|#|$)/i.test(r.url) && window.IA_OPEN_HTML) {
+                window.IA_OPEN_HTML(r.url, r.text);
+              } else {
+                window.open(r.url, '_blank', 'noopener,noreferrer');
+              }
+            }
+          };
+        } else {
+          rb.className = '';
+          rb.style.display = 'none';
+        }
+      }
+
+      /* Marquee speed & toggle */
+      var h2 = document.getElementById('HTML2');
+      if (h2) {
+        if (s.marqueeHidden) h2.style.display = 'none';
+        else h2.style.display = '';
+        var mq = h2.querySelector('marquee');
+        if (mq && s.marqueeSpeed) {
+          mq.setAttribute('scrollamount', String(s.marqueeSpeed === 'slow' ? 3 : s.marqueeSpeed === 'fast' ? 9 : 6));
+        }
+      }
+
+      /* Current Affairs Banner Animation & Show/Hide */
+      var ca = document.getElementById('Image6');
+      if (ca) {
+        var caCfg = s.folders['Image6'] || {};
+        ca.style.display = (caCfg.hidden || caCfg.deleted) ? 'none' : '';
+        setAnim(ca, caCfg.anim || 'none');
+        if (caCfg.img && /^https?:\/\//i.test(caCfg.img)) {
+          var caImg = ca.querySelector('img');
+          if (caImg) caImg.src = caCfg.img;
+        }
+      }
+
+      /* Built-in Home Folders: photo, emoji, animation */
+      ['Image1','Image2','ia-ctet-card','ia-ssc-card','ia-rrb-card','ia-upsc-card'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (!el) return;
+        var cfg = s.folders[id] || {};
+        if (cfg.deleted || cfg.hidden) { el.style.display = 'none'; } else { el.style.display = ''; }
+        setAnim(el, cfg.anim || 'none');
+        if (cfg.img && /^https?:\/\//i.test(cfg.img)) {
+          var im = el.querySelector('img');
+          if (im) im.src = cfg.img;
+        }
+        var oldEmo = el.querySelector('.ia-live-emo-badge');
+        if (oldEmo) oldEmo.remove();
+        if (cfg.icon) {
+          var sp = document.createElement('span');
+          sp.className = 'ia-live-emo-badge';
+          sp.textContent = cfg.icon;
+          sp.style.cssText = 'position:absolute;top:8px;left:8px;font-size:20px;background:rgba(255,255,255,0.92);border-radius:999px;padding:2px 6px;box-shadow:0 2px 6px rgba(0,0,0,0.18);z-index:4;pointer-events:none;';
+          if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+          el.appendChild(sp);
+        }
+      });
+
+      /* Custom Folders Animations & Photos */
+      var cfs = Array.isArray(s.customFolders) ? s.customFolders : [];
+      var cards = document.querySelectorAll('.ia-dyn-card');
+      cards.forEach(function(card, idx){
+        var cf = cfs[idx];
+        if (!cf) return;
+        setAnim(card, cf.anim || 'none');
+        if (cf.img && /^https?:\/\//i.test(cf.img)) {
+          var emoDiv = card.querySelector('div');
+          if (emoDiv && !emoDiv.querySelector('img')) {
+            emoDiv.innerHTML = '<img class="ia10-custom-thumb" src="' + esc(cf.img) + '" alt="' + esc(cf.title) + '"/>';
+          }
+        }
+      });
+
+      /* Inject Live Items into IA_EXTRA_TREES / TREE / CLASS12_TREE nodes cleanly */
+      if (typeof window.IA_SYNC_LIVE_TREE_ITEMS === 'function') {
+        try { window.IA_SYNC_LIVE_TREE_ITEMS(); } catch(e){}
+      }
+    }
+
+    window.IA_APPLY_PRO_LIVE = applyProLive;
+    var prevR = window.IA_RENDER_LIVE;
+    if (typeof prevR === 'function') {
+      window.IA_RENDER_LIVE = function(){
+        prevR();
+        try { applyProLive(); } catch(e){}
+      };
+    }
+    setTimeout(applyProLive, 350);
+    setTimeout(applyProLive, 1200);
+  })();
+  </script>
+
+
+  <!-- Header Refresh Button (Live Firebase Sync + Progress Reload) -->
+  <script type="text/javascript">
+  (function(){
+    function showToast(msg){
+      var el = document.getElementById('ia-ref-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'ia-ref-toast';
+        el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:100050;box-shadow:0 6px 18px rgba(0,0,0,0.28);transition:opacity .25s;';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.opacity = '1';
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(function(){ el.style.opacity = '0'; setTimeout(function(){ el.style.display = 'none'; }, 260); }, 2000);
+    }
+    function addRefBtn(){
+      if (document.getElementById('iaRefBtn')) return;
+      var loginBtn = document.getElementById('iaStuOpenBtn');
+      if (!loginBtn || !loginBtn.parentNode) return;
+      var rb = document.createElement('button');
+      rb.id = 'iaRefBtn';
+      rb.type = 'button';
+      rb.title = 'रिफ्रेश करें';
+      rb.setAttribute('aria-label', 'रिफ्रेश करें');
+      rb.textContent = '🔄';
+      rb.style.cssText = 'display:none !important;';
+      rb.addEventListener('click', function(){
+        rb.style.transition = 'transform 0.6s ease';
+        rb.style.transform = 'rotate(360deg)';
+        setTimeout(function(){ rb.style.transition = ''; rb.style.transform = ''; }, 650);
+        showToast('⏳ डेटा ताज़ा हो रहा है...');
+        var dbUrl = (typeof INQLAAB_FIREBASE_URL !== 'undefined' && INQLAAB_FIREBASE_URL)
+          ? INQLAAB_FIREBASE_URL.replace(/\/+$/, '')
+          : 'https://inqlaab-academy-default-rtdb.asia-southeast1.firebasedatabase.app';
+        fetch(dbUrl + '/inqlaab_live.json?t=' + Date.now())
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            if (d && typeof d === 'object') {
+              window.IA_LIVE = Object.assign(window.IA_LIVE || {}, d);
+              try { localStorage.setItem('inqlaab_live_data_v1', JSON.stringify(window.IA_LIVE)); } catch(e){}
+              if (typeof window.IA_RENDER_LIVE === 'function') window.IA_RENDER_LIVE();
+              if (typeof window.IA_APPLY_PRO_LIVE === 'function') window.IA_APPLY_PRO_LIVE();
+            }
+            if (typeof window.IA_SYNC_PROGRESS_CLOUD === 'function') window.IA_SYNC_PROGRESS_CLOUD(false);
+            if (typeof window.IA_SYNC_LIVE_TREE_ITEMS === 'function') window.IA_SYNC_LIVE_TREE_ITEMS();
+            showToast('✅ ऐप पूरी तरह ताज़ा हो गया!');
+          })
+          .catch(function(){
+            showToast('ℹ️ ऑफ़लाइन मोड — कैश्ड डेटा दिखा रहे हैं।');
+          });
+      });
+      loginBtn.parentNode.insertBefore(rb, loginBtn);
+    }
+    addRefBtn();
+    setTimeout(addRefBtn, 600);
+  })();
+  </script>
+
+
+  <!-- Native-Feel Pull-to-Refresh (Drag Down From Top) -->
+  <script type="text/javascript">
+  (function(){
+    var indicator = document.createElement('div');
+    indicator.id = 'ia-ptr-ind';
+    indicator.style.cssText = 'position:fixed;top:-52px;left:50%;transform:translateX(-50%);background:#e65b00;color:#fff;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:800;z-index:100060;box-shadow:0 4px 12px rgba(0,0,0,0.22);transition:top 0.2s ease,opacity 0.2s ease;opacity:0;pointer-events:none;white-space:nowrap;';
+    indicator.textContent = '↓ रिफ्रेश करने के लिए खींचें';
+    document.body.appendChild(indicator);
+
+    var startY = 0;
+    var pulling = false;
+    var dist = 0;
+    var THRESHOLD = 68;
+
+    function isAnyOverlayOpen(){
+      var ids = ['ia10-overlay','iaq-overlay','ia-stu-modal','ia-html-viewer','ia-dyn-reader','ia-lq-ov'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el && (el.classList.contains('open') || (el.style && el.style.display === 'flex'))) return true;
+      }
+      return false;
+    }
+
+    document.addEventListener('touchstart', function(e){
+      if (!e.touches || e.touches.length !== 1) return;
+      if ((window.scrollY || document.documentElement.scrollTop || 0) > 2) return;
+      if (isAnyOverlayOpen()) return;
+      startY = e.touches[0].clientY;
+      pulling = true;
+      dist = 0;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function(e){
+      if (!pulling || !e.touches || e.touches.length !== 1) return;
+      var curY = e.touches[0].clientY;
+      dist = curY - startY;
+      if (dist > 10 && (window.scrollY || document.documentElement.scrollTop || 0) <= 2) {
+        var pull = Math.min(dist, 100);
+        indicator.style.transition = 'none';
+        indicator.style.opacity = String(Math.min(1, pull / 45));
+        indicator.style.top = (Math.min(pull * 0.65, 60) - 42) + 'px';
+        indicator.textContent = dist >= THRESHOLD ? '↻ छोड़ें — रिफ्रेश होगा' : '↓ रिफ्रेश करने के लिए खींचें';
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', function(){
+      if (!pulling) return;
+      pulling = false;
+      indicator.style.transition = 'top 0.25s ease, opacity 0.25s ease';
+      if (dist >= THRESHOLD) {
+        indicator.style.top = '14px';
+        indicator.style.opacity = '1';
+        indicator.textContent = '⏳ ताज़ा हो रहा है...';
+        var btn = document.getElementById('iaRefBtn');
+        if (btn) btn.click();
+        setTimeout(function(){
+          indicator.style.top = '-52px';
+          indicator.style.opacity = '0';
+        }, 900);
+      } else {
+        indicator.style.top = '-52px';
+        indicator.style.opacity = '0';
+      }
+      dist = 0;
+    }, { passive: true });
   })();
   </script>
 
