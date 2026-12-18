@@ -10181,7 +10181,7 @@ body.dark .ia-lb-row { background: #0f172a; border-color: #334155; }
               if (!_tid) return '';
               var _pm = JSON.parse(localStorage.getItem('ia_quiz_progress_v1') || '{}') || {};
               var _r = _pm[_tid];
-              return _r ? '<span class="ia10-live-badge">✅ Attempted ' + (_r.right||0) + '/' + (_r.total||0) + '</span>' : '';
+              return _r ? '<span class="ia10-pill" style="background:#16a34a !important;color:#fff !important;border:0 !important;margin-right:4px;">✅ Attempted ' + (_r.right||0) + '/' + (_r.total||0) + '</span>' : '';
             } catch(e){ return ''; }
           })()) +
           '<div class="ia10-bigsubj-title">' + esc(it.title || it.name) + '</div>' +
@@ -11382,9 +11382,22 @@ body.dark .ia-lb-row { background: #0f172a; border-color: #334155; }
       else bad++;
     }
     try {
-      var _qid = state.quizId || (qz && qz.id) || '';
-      if (_qid && typeof window.IA_RECORD_QUIZ_ATTEMPT === 'function') {
-        window.IA_RECORD_QUIZ_ATTEMPT(_qid, ok, total);
+      var _qid = window._iaLastQuizId || state.quizId || (qz && qz.id) || '';
+      if (_qid) {
+        try {
+          var _pm0 = JSON.parse(localStorage.getItem('ia_quiz_progress_v1') || '{}') || {};
+          _pm0[_qid] = { right: ok, total: total, ts: Date.now() };
+          localStorage.setItem('ia_quiz_progress_v1', JSON.stringify(_pm0));
+        } catch(e){}
+        if (typeof window.IA_RECORD_QUIZ_ATTEMPT === 'function') {
+          window.IA_RECORD_QUIZ_ATTEMPT(_qid, ok, total);
+        }
+        if (typeof window.IA_SAVE_LEADERBOARD === 'function') {
+          window.IA_SAVE_LEADERBOARD(_qid, ok, total);
+        }
+        if (typeof window.IA_SYNC_LIVE_TREE_ITEMS === 'function') {
+          window.IA_SYNC_LIVE_TREE_ITEMS();
+        }
       }
     } catch(e){}
     var attempted = ok + bad;
@@ -11436,8 +11449,9 @@ body.dark .ia-lb-row { background: #0f172a; border-color: #334155; }
           '<div class="iaq-stat time"><b>' + fmtMS(state.totalUsed) + '</b><span>कुल लगा समय</span></div>' +
         '</div>' +
         '<div class="iaq-res-btns">' +
-          '<button type="button" class="iaq-res-btn iaq-btn-review" id="iaq-toggle-rev">सभी 30 प्रश्नों का विश्लेषण देखें</button>' +
-          '<button type="button" class="iaq-res-btn iaq-btn-retry" id="iaq-retry">दोबारा टेस्ट दें</button>' +
+          '<button type="button" class="iaq-res-btn" id="iaq-res-lb" style="grid-column:1/-1;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:900;">🏆 इस सेट का लीडरबोर्ड देखें (Rank 1, 2, 3...)</button>' +
+          '<button type="button" class="iaq-res-btn iaq-btn-review" id="iaq-toggle-rev">सभी ' + total + ' प्रश्नों का विश्लेषण देखें</button>' +
+          '<button type="button" class="iaq-res-btn iaq-btn-retry" id="iaq-retry">🔄 दोबारा प्रयास करें</button>' +
           '<button type="button" class="iaq-res-btn iaq-btn-exit" id="iaq-exit">वापस जाएँ</button>' +
         '</div>' +
       '</div>' +
@@ -11446,6 +11460,14 @@ body.dark .ia-lb-row { background: #0f172a; border-color: #334155; }
     els.res.classList.add('open');
     els.res.scrollTop = 0;
 
+    var _rlb = document.getElementById('iaq-res-lb');
+    if (_rlb) {
+      _rlb.onclick = function(){
+        if (typeof window.IA_OPEN_LEADERBOARD === 'function') {
+          window.IA_OPEN_LEADERBOARD(_qid, (qz && qz.title) || 'लीडरबोर्ड');
+        }
+      };
+    }
     document.getElementById('iaq-toggle-rev').onclick = function(){
       var rl = document.getElementById('iaq-rev-list');
       var show = rl.style.display === 'none';
@@ -11457,6 +11479,7 @@ body.dark .ia-lb-row { background: #0f172a; border-color: #334155; }
       launchQuiz(id);
     };
     document.getElementById('iaq-exit').onclick = function(){
+      try { if (typeof window.IA_SYNC_LIVE_TREE_ITEMS === 'function') window.IA_SYNC_LIVE_TREE_ITEMS(); } catch(e){}
       closeQuiz(true);
     };
   }
